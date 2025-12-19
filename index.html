@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ランダムガチャ</title>
+
+  <style>
+    body {
+      background: #ecf7ff;
+      text-align: center;
+      padding-top: 80px;
+      font-family: sans-serif;
+    }
+
+    #result {
+      font-size: 50px;
+      margin: 40px 0;
+      font-weight: 900
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 28px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: #4da6ff;
+      color: white;
+    }
+
+    button:hover {
+      background: #2e8bff;
+      transform: scale(1.1);
+    }
+ .sparkle {
+  animation: sparkle 0.6s ease-out;
+}
+
+@keyframes sparkle {
+  0% {
+    text-shadow: 0 0 0 rgba(255,215,0,0);
+    transform: scale(0.9);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255,215,0,1);
+    transform: scale(1.2);
+  }
+  100% {
+    text-shadow: 0 0 6px rgba(255,215,0,0.6);
+    transform: scale(1);
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+  <h1>難易度ランダムガチャ</h1>
+  <div id="result">ここに出る</div>
+  <button id="gachaBtn">回す</button>
+
+  <script>
+const items = ["master", "expert", "append", "hard"];
+
+const result = document.getElementById("result");
+const gachaBtn = document.getElementById("gachaBtn");
+
+gachaBtn.addEventListener("click", () => {
+  gachaBtn.disabled = true; // 連打防止
+
+  let count = 0;
+  let delay = 1; // 最初は高速（ms）
+
+  const finalResult = items[Math.floor(Math.random() * items.length)];
+
+  function shuffle() {
+    // シャッフル表示
+    const i = Math.floor(Math.random() * items.length);
+    result.textContent = items[i];
+
+    count++;
+    delay += 30; // 徐々に遅くする
+
+    if (count < 20) {
+      setTimeout(shuffle, delay);
+    } else {
+      // 最後に確定表示
+      result.textContent = finalResult;
+      gachaBtn.disabled = false;
+      result.textContent = finalResult;
+  result.classList.remove("sparkle");
+  void result.offsetWidth; // 再発火
+  result.classList.add("sparkle");
+
+  gachaBtn.disabled = false;
+    }
+  }
+
+  shuffle();
+ });
+
+  </script>
+
+</body>
+</html>
